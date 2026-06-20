@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>¿Me perdonas? 💜 Edward-Night</title>
+<style>
+/* ========================================
+   Hecho por Edward-Night
+   Estilo neón oscuro - Amor y Perdón
+   ======================================== */
+
+:root{
+  --card: rgba(20, 20, 40, 0.85);
+  --txt: #e0e0f0;
+  --muted: #a0a0c0;
+  --yes: #00f0ff;
+  --no: #ff00e6;
+  --glow-cyan: 0 0 30px rgba(0, 240, 255, 0.3);
+  --glow-pink: 0 0 30px rgba(255, 0, 230, 0.3);
+}
+
+html,body{
+  height:100%; margin:0; overflow:hidden;
+  font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif;
+  background:#0a0a12;
+  display:flex; justify-content:center; align-items:center;
+  position:relative;
+}
+
+/* 🌌 Fondo aurora neón */
+#aurora{
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(255, 0, 230, 0.15), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03), transparent 60%);
+  background-size:200% 200%;
+  animation:aurora 12s ease-in-out infinite alternate;
+  filter:blur(20px);
+}
+@keyframes aurora{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 60%;}
+  100%{background-position:50% 0%;}
+}
+
+/* 💖 Corazones flotantes mejorados */
+#bubbles{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  bottom:-150px;
+  width:26px;
+  height:26px;
+  transform:rotate(-45deg);
+  border-radius:6px;
+  opacity:0.8;
+  animation:floatUp linear infinite;
+  filter:drop-shadow(0 0 15px rgba(0, 240, 255, 0.4));
+}
+.heart::before,
+.heart::after{
+  content:'';
+  position:absolute;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+}
+.heart::before{ top:-13px; left:0; }
+.heart::after{ left:13px; top:0; }
+@keyframes floatUp{
+  0%   { transform:translateY(0) rotate(-45deg) scale(0.7); opacity:0; }
+  20%  { opacity:1; }
+  100% { transform:translateY(-110vh) rotate(-45deg) scale(1.3); opacity:0; }
+}
+
+/* 🌈 Borde animado con neón */
+.cardWrapper{
+  position:relative;
+  border-radius:28px; padding:3px;
+  background:linear-gradient(120deg, #00f0ff, #ff00e6, #00f0ff, #ff00e6);
+  background-size:400% 400%;
+  animation:borderAnim 4s ease infinite, glowPulse 2s ease-in-out infinite;
+  box-shadow:0 0 40px rgba(0, 240, 255, 0.2);
+  z-index:2;
+}
+@keyframes borderAnim{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 30px rgba(0, 240, 255, 0.2), 0 0 60px rgba(255, 0, 230, 0.1);}
+  50%{box-shadow:0 0 50px rgba(0, 240, 255, 0.4), 0 0 80px rgba(255, 0, 230, 0.2);}
+}
+
+/* Tarjeta - Fondo oscuro con blur */
+.card{
+  background:rgba(12, 12, 30, 0.88);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  padding:26px 22px 22px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+  width:min(440px,90vw);
+  box-shadow:
+    inset 0 0 30px rgba(0, 240, 255, 0.05),
+    0 8px 32px rgba(0,0,0,0.6);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  transition:transform .3s ease;
+}
+
+/* 💓 Latido con glow */
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  25% { transform: scale(1.03); }
+  50% { transform: scale(0.97); }
+  75% { transform: scale(1.05); }
+}
+.card.heartbeat{ animation:heartbeat 1.3s ease-in-out; }
+
+/* GIF */
+.gifBox{
+  width:100%; aspect-ratio:1.3/1; max-height:320px;
+  border-radius:18px; overflow:hidden; margin-bottom:18px;
+  background:rgba(0, 240, 255, 0.05);
+  box-shadow: 
+    inset 0 0 0 1px rgba(0, 240, 255, 0.15),
+    0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.gifBox img{width:100%;height:100%;object-fit:cover;display:block}
+
+h1{
+  margin:0 0 6px;
+  font-size:28px;
+  line-height:1.2;
+  color: #00f0ff;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+  font-weight: 700;
+}
+
+.sub{
+  margin:0 0 18px;
+  color: #b0b0d0;
+  font-size:15px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Botones - Estilo neón */
+.btnRow{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  position:relative;
+  height:60px;
+}
+
+.btn{
+  min-width:124px;
+  padding:14px 18px;
+  border: 2px solid transparent;
+  cursor:pointer;
+  border-radius:18px;
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.5px;
+  transition: all .3s ease;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.yes{
+  background: transparent;
+  border-color: #00f0ff;
+  color: #00f0ff;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+.yes:hover{
+  background: #00f0ff;
+  color: #0a0a12;
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.no{
+  background: transparent;
+  border-color: #ff00e6;
+  color: #ff00e6;
+  box-shadow: 0 0 30px rgba(255, 0, 230, 0.1);
+}
+
+.no:hover{
+  background: #ff00e6;
+  color: #0a0a12;
+  box-shadow: 0 0 50px rgba(255, 0, 230, 0.4);
+  transform: scale(1.05);
+}
+
+.no.disabled{
+  opacity:0.3;
+  pointer-events:none;
+  filter: grayscale(1);
+}
+
+/* No dinámico - estilo neón */
+.noEscapa{
+  background: transparent;
+  border: 2px solid #ff00e6;
+  color: #ff00e6;
+  position:fixed;
+  display:none;
+  z-index:20;
+  border-radius:18px;
+  font-weight:700;
+  padding:14px 18px;
+  min-width:124px;
+  text-align:center;
+  transition:left .4s ease, top .4s ease;
+  box-shadow: 0 0 30px rgba(255, 0, 230, 0.2);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+
+.noEscapa:hover{
+  background: #ff00e6;
+  color: #0a0a12;
+  box-shadow: 0 0 50px rgba(255, 0, 230, 0.5);
+}
+
+/* Explosión */
+.boom{
+  animation:explode .6s ease-out forwards
+}
+@keyframes explode{
+  from{transform:scale(1);opacity:1;box-shadow:0 0 60px rgba(255,0,230,0.8);}
+  to{transform:scale(2.5);opacity:0;box-shadow:0 0 0px rgba(255,0,230,0);}
+}
+
+/* Shake */
+.shake{
+  animation:shake 0.6s ease-in-out;
+  filter:blur(1px) brightness(1.2);
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  10%,30%,50%,70%,90%{transform:translateX(-8px)}
+  20%,40%,60%,80%{transform:translateX(8px)}
+}
+
+/* Botón Sí centrado - neón */
+.yes.centered{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  transform:translateX(-50%) scale(1);
+  animation:centerYes 1.2s ease-in-out forwards;
+  z-index:10;
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.4), 0 0 80px rgba(0, 240, 255, 0.2);
+  border-color: #00f0ff;
+  background: #00f0ff;
+  color: #0a0a12;
+}
+@keyframes centerYes{
+  0%{transform:translateX(-50%) scale(1)}
+  60%{transform:translateX(-50%) scale(1.3)}
+  100%{transform:translateX(-50%) scale(1.15)}
+}
+
+/* Final - Estilo neón */
+.final{
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  z-index:15;
+  background:rgba(10, 10, 18, 0.92);
+  backdrop-filter: blur(20px);
+}
+.final.show{display:grid}
+.finalBox{
+  width:min(520px,92vw);
+  text-align:center;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px) scale(0.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.finalBox h2{
+  font-size:40px;
+  margin:6px 0 10px;
+  color: #ff00e6;
+  text-shadow: 0 0 40px rgba(255, 0, 230, 0.4);
+  font-weight: 800;
+}
+.finalBox p{
+  margin:0 0 16px;
+  color: #b0b0d0;
+  font-size: 18px;
+}
+
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:50;
+}
+
+/* Footer con créditos */
+.footer-credit{
+  position:fixed;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:60;
+  color: rgba(0, 240, 255, 0.3);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:300;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.footer-credit:hover{
+  color: rgba(0, 240, 255, 0.6);
+}
+
+.mini{
+  display: none;
+}
+
+@media (max-width:600px){
+  .card{width:90%; padding:20px 16px 16px;}
+  .btn{min-width:100px;padding:12px 14px;font-size:12px;}
+  h1{font-size:22px}
+  .sub{font-size:13px}
+  .finalBox h2{font-size:30px}
+  .footer-credit{font-size:9px;bottom:8px;}
+  .gifBox{max-height:220px;}
+}
+
+@media (max-width:400px){
+  .btn{min-width:80px;padding:10px 12px;font-size:11px;}
+  h1{font-size:19px}
+  .btnRow{gap:10px;height:50px;}
+  .gifBox{max-height:180px;}
+}
+</style>
+</head>
+<body>
+
+<div id="aurora"></div>
+<div id="bubbles"></div>
+<canvas class="confetti"></canvas>
+
+<div class="cardWrapper">
+  <div class="card" id="card">
+    <div class="gifBox"><img id="cat" alt="cat gif"></div>
+    <h1 id="title">¿Me perdonas? 🥺</h1>
+    <p class="sub" id="sub">Prometo no hacerlo de nuevo 💗</p>
+    <div class="btnRow">
+      <button class="btn yes" id="btnYes">Sí</button>
+      <button class="btn no" id="btnNo">No</button>
+    </div>
+  </div>
+</div>
+
+<button class="noEscapa" id="btnNoEscapa">No</button>
+
+<div class="final" id="final">
+  <div class="finalBox">
+    <div class="gifBox" style="margin-inline:auto; max-width:460px;">
+      <img id="finalGif" alt="happy cats">
+    </div>
+    <h2>¡Sabía que aceptarías! 🎉</h2>
+    <p>¡Eres la mejor! 💞</p>
+  </div>
+</div>
+
+<!-- Créditos Edward-Night -->
+<div class="footer-credit">✦ Hecho por Edward-Night ✦</div>
+
+<!-- Instagram oculto (se mantiene por compatibilidad) -->
+<div class="mini">ig: @santiiceballos</div>
+
+<script>
+/* ========================================
+   Hecho por Edward-Night
+   Animaciones y lógica mejorada
+   ======================================== */
+
+/* ❤️ Corazones flotantes con colores neón */
+const bubbleContainer=document.getElementById("bubbles");
+const colors=["#00f0ff","#ff00e6","#43ff33","#ffaa00","#aa00ff","#ff6fb1"];
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.classList.add("heart");
+  const size=18+Math.random()*42;
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  h.style.width=h.style.height=size+"px";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(14+Math.random()*16)+"s";
+  h.style.animationDelay=(Math.random()*12)+"s";
+  h.style.background=color;
+  h.style.boxShadow=`0 0 20px ${color}66`;
+  h.style.opacity=Math.random()*0.7+0.3;
+  h.style.filter=`drop-shadow(0 0 15px ${color}88)`;
+  bubbleContainer.appendChild(h);
+}
+
+/* --- GIFS ORIGINALES --- */
+const gifs=[
+ "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDYxNHBycG45bGtscTdsbnI4amw5cnF2anpxYmdqcGRzdHJ0YWp1eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm5wu6LAAog/giphy.gif",
+ "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+ "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXp0OWVpdXZ3MmI5cjJibjl6M3pubmYwcXUwMXV6emptcmkydXB6OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zx9NCxVYq6WuA/giphy.gif",
+ "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1xcWFwNm01dWdjYmd4cGVxYXU4cW0wb2N1ZTMzcXlyaGY5cTkxMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2AuNugaSdWBvG/giphy.gif",
+ "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3p3emthM3FiN2l5dGIyZHN1NW4yOHlxcWJ3dW5xemJrdXNramlheCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W8krmZSDxPIfm/giphy.gif"
+];
+const steps=[
+ {title:"¿Me perdonas? 🥺",sub:"Prometo no hacerlo de nuevo 💗"},
+ {title:"Por favor, no volverá a pasar 💔",sub:"Di que sí… vamos 🥹"},
+ {title:"Podríamos estar así... piénsalo 😿",sub:"Un 'sí' y lo arreglamos ✨"},
+ {title:"No hay opción… tú me obligaste 😈",sub:"No vale la pena resistirse…"}
+];
+const FINAL_GIF=gifs[4];
+
+const cat=document.getElementById('cat');
+const title=document.getElementById('title');
+const sub=document.getElementById('sub');
+const btnYes=document.getElementById('btnYes');
+const btnNo=document.getElementById('btnNo');
+const btnNoEscapa=document.getElementById('btnNoEscapa');
+const card=document.getElementById('card');
+const final=document.getElementById('final');
+const finalGif=document.getElementById('finalGif');
+const cv=document.querySelector('.confetti');
+const ctx=cv.getContext('2d');
+
+window.addEventListener("load",()=>{updateStage(0);});
+
+let stage=0,noDynClicks=0,touchLock=false,conf=[],pinkBurst=[];
+function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight;}
+addEventListener('resize',sizeCanvas);sizeCanvas();
+
+btnNo.addEventListener('click',()=>{
+ if(stage<steps.length-1){
+  stage++;updateStage(stage);
+  if(stage===steps.length-1){
+    btnNo.classList.add('disabled');
+    const r=btnNo.getBoundingClientRect();
+    btnNoEscapa.style.left=r.left+"px";
+    btnNoEscapa.style.top=r.top+"px";
+    btnNoEscapa.style.display="inline-block";
+  }
+ }
+});
+
+function registerNoAttempt(e){
+  e.preventDefault();
+  if(touchLock)return;
+  touchLock=true;setTimeout(()=>touchLock=false,250);
+  noDynClicks++;
+  if(noDynClicks>=3){explodeNoButton();}
+  else{moveNoButton();}
+}
+btnNoEscapa.addEventListener('click',registerNoAttempt);
+btnNoEscapa.addEventListener('mouseenter',()=>{
+  if(!/Mobi|Android/i.test(navigator.userAgent))registerNoAttempt(new Event('manual'));
+});
+
+btnYes.addEventListener('click',()=>{
+ btnNoEscapa.style.display="none";
+ finalGif.src=FINAL_GIF;
+ final.classList.add('show');
+ launchConfetti(180);
+ setTimeout(()=>conf=[],6000);
+});
+
+function updateStage(i){
+  if(i>=0&&i<gifs.length){cat.src=gifs[Math.min(i,gifs.length-2)];}
+  title.textContent=steps[i].title;
+  sub.textContent=steps[i].sub;
+  card.style.animation='heartbeat 1.3s ease-in-out';
+  setTimeout(()=>card.style.animation='',1300);
+}
+
+function moveNoButton(){
+ const m=16;const r=btnNoEscapa.getBoundingClientRect();
+ const w=innerWidth,h=innerHeight;
+ const x=Math.random()*(w-r.width-m*2)+m;
+ const y=Math.random()*(h-r.height-m*2)+m;
+ btnNoEscapa.style.left=x+"px";btnNoEscapa.style.top=y+"px";
+}
+
+function explodeNoButton(){
+ spawnPink(btnNoEscapa.getBoundingClientRect());
+ btnNoEscapa.classList.add('boom');
+ card.classList.add('shake');
+ btnYes.classList.add('centered');
+ setTimeout(()=>{btnNoEscapa.style.display="none";card.classList.remove('shake');},800);
+}
+
+function launchConfetti(n=120){
+ conf=Array.from({length:n},()=>({
+   x:Math.random()*cv.width,
+   y:-20-Math.random()*40,
+   r:6+Math.random()*8,
+   c:`hsl(${Math.floor(Math.random()*360)} 90% 60%)`,
+   vy:1+Math.random()*2,
+   ang:Math.random()*Math.PI*2,
+   vang:.02+Math.random()*.04
+ }));
+}
+
+function spawnPink(rect){
+ const cx=rect.left+rect.width/2;
+ const cy=rect.top+rect.height/2;
+ for(let i=0;i<32;i++){
+   const a=(i/32)*Math.PI*2 + Math.random()*0.2;
+   const sp=2+Math.random()*3;
+   pinkBurst.push({
+     x:cx,y:cy,r:3+Math.random()*4,
+     c:`hsl(${330+Math.random()*20} 90% 60%)`,
+     vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:35+Math.random()*10
+   });
+ }
+}
+
+function loop(){
+ requestAnimationFrame(loop);
+ ctx.clearRect(0,0,cv.width,cv.height);
+ conf.forEach(p=>{
+   p.y+=p.vy;p.ang+=p.vang;
+   const wobble=Math.sin(p.ang)*6;
+   drawTri(p.x+wobble,p.y,p.r,p.c,p.ang*0.6);
+ });
+ conf=conf.filter(p=>p.y<cv.height+30);
+ pinkBurst.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;
+   drawTri(p.x,p.y,p.r,p.c,0);
+ });
+ pinkBurst=pinkBurst.filter(p=>p.life>0);
+}
+
+function drawTri(x,y,r,color,rot){
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+ ctx.fillStyle=color;ctx.beginPath();
+ ctx.moveTo(0,-r);ctx.lineTo(r,r);ctx.lineTo(-r,r);
+ ctx.closePath();ctx.fill();ctx.restore();
+}
+loop();
+</script>
+</body>
+</html>
